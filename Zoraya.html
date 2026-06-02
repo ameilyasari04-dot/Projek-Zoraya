@@ -40,19 +40,6 @@
             padding:35px;
             box-shadow:0 8px 32px rgba(0,0,0,0.2);
             color:white;
-            animation:muncul 1s ease;
-        }
-
-        @keyframes muncul{
-            from{
-                opacity:0;
-                transform:translateY(40px);
-            }
-
-            to{
-                opacity:1;
-                transform:translateY(0);
-            }
         }
 
         .title{
@@ -67,7 +54,6 @@
 
         .title p{
             opacity:0.8;
-            font-size:14px;
         }
 
         .input-group{
@@ -111,7 +97,6 @@
             display:none;
             text-align:center;
             margin-top:20px;
-            font-weight:500;
         }
 
         #hasil{
@@ -122,23 +107,6 @@
             background:rgba(255,255,255,0.15);
             padding:20px;
             border-radius:20px;
-            animation:fadeIn 0.5s ease;
-        }
-
-        @keyframes fadeIn{
-            from{
-                opacity:0;
-                transform:scale(0.9);
-            }
-
-            to{
-                opacity:1;
-                transform:scale(1);
-            }
-        }
-
-        .hasil-box h3{
-            margin-bottom:15px;
         }
 
         .negara{
@@ -146,16 +114,6 @@
             padding:15px;
             border-radius:15px;
             margin-top:15px;
-            transition:0.3s;
-        }
-
-        .negara:hover{
-            transform:translateY(-3px);
-            background:rgba(255,255,255,0.25);
-        }
-
-        .negara p{
-            margin:5px 0;
         }
 
         .persen{
@@ -171,13 +129,6 @@
             height:100%;
             background:#00e676;
             border-radius:20px;
-            animation:barAnim 1s ease;
-        }
-
-        @keyframes barAnim{
-            from{
-                width:0;
-            }
         }
 
         .error{
@@ -195,14 +146,6 @@
         }
 
         @media(max-width:600px){
-
-            .container{
-                padding:25px;
-            }
-
-            .title h1{
-                font-size:28px;
-            }
 
             .input-group{
                 flex-direction:column;
@@ -222,18 +165,16 @@
     <div class="container">
 
         <div class="title">
-
             <h1>🌍 Prediksi Negara</h1>
 
             <p>
                 Prediksi kemungkinan negara berdasarkan nama menggunakan API
             </p>
-
         </div>
 
         <div class="input-group">
 
-            <input
+            <input 
                 type="text"
                 id="nama"
                 placeholder="Masukkan nama..."
@@ -259,91 +200,258 @@
 
     <script>
 
-        // Fungsi ubah kode negara jadi nama negara
+        // Fungsi mengubah kode negara menjadi nama negara
         function getNamaNegara(kode){
 
             let negara = {
+  
 
-                ID:"Indonesia",
-                MY:"Malaysia",
-                SG:"Singapura",
-                TH:"Thailand",
-                PH:"Filipina",
-                VN:"Vietnam",
-                JP:"Jepang",
-                KR:"Korea Selatan",
-                KP:"Korea Utara",
-                CN:"China",
-                TW:"Taiwan",
-                HK:"Hong Kong",
-                IN:"India",
-                PK:"Pakistan",
-                BD:"Bangladesh",
-                SA:"Arab Saudi",
-                AE:"Uni Emirat Arab",
-                QA:"Qatar",
-                OM:"Oman",
-                TR:"Turki",
-                IR:"Iran",
-                IQ:"Irak",
-                EG:"Mesir",
-                MA:"Maroko",
-                DZ:"Aljazair",
-                TN:"Tunisia",
-                ZA:"Afrika Selatan",
-                NG:"Nigeria",
-                KE:"Kenya",
-                AU:"Australia",
-                NZ:"Selandia Baru",
-                US:"Amerika Serikat",
-                CA:"Kanada",
-                MX:"Meksiko",
-                BR:"Brasil",
-                AR:"Argentina",
-                CL:"Chile",
-                PE:"Peru",
-                CO:"Kolombia",
-                GB:"Inggris",
-                FR:"Prancis",
-                DE:"Jerman",
-                IT:"Italia",
-                ES:"Spanyol",
-                PT:"Portugal",
-                NL:"Belanda",
-                BE:"Belgia",
-                CH:"Swiss",
-                AT:"Austria",
-                RU:"Rusia",
-                UA:"Ukraina",
-                SE:"Swedia",
-                NO:"Norwegia",
-                DK:"Denmark",
-                FI:"Finlandia",
-                PL:"Polandia"
+        AF: "Afghanistan",
+        AL: "Albania",
+        DZ: "Algeria",
+        AS: "American Samoa",
+        AD: "Andorra",
+        AO: "Angola",
+        AI: "Anguilla",
+        AQ: "Antarctica",
+        AG: "Antigua dan Barbuda",
+        AR: "Argentina",
+        AM: "Armenia",
+        AW: "Aruba",
+        AU: "Australia",
+        AT: "Austria",
+        AZ: "Azerbaijan",
 
-            };
+        BS: "Bahama",
+        BH: "Bahrain",
+        BD: "Bangladesh",
+        BB: "Barbados",
+        BY: "Belarus",
+        BE: "Belgia",
+        BZ: "Belize",
+        BJ: "Benin",
+        BM: "Bermuda",
+        BT: "Bhutan",
+        BO: "Bolivia",
+        BA: "Bosnia dan Herzegovina",
+        BW: "Botswana",
+        BR: "Brasil",
+        BN: "Brunei Darussalam",
+        BG: "Bulgaria",
+        BF: "Burkina Faso",
+        BI: "Burundi",
 
-            return negara[kode] || kode;
+        KH: "Kamboja",
+        CM: "Kamerun",
+        CA: "Kanada",
+        CV: "Cape Verde",
+        KY: "Kepulauan Cayman",
+        CF: "Republik Afrika Tengah",
+        TD: "Chad",
+        CL: "Chile",
+        CN: "China",
+        CO: "Kolombia",
+        KM: "Komoro",
+        CG: "Kongo",
+        CR: "Kosta Rika",
+        CI: "Pantai Gading",
+        HR: "Kroasia",
+        CU: "Kuba",
+        CY: "Siprus",
+        CZ: "Ceko",
 
-        }
+        DK: "Denmark",
+        DJ: "Djibouti",
+        DM: "Dominika",
+        DO: "Republik Dominika",
+
+        EC: "Ekuador",
+        EG: "Mesir",
+        SV: "El Salvador",
+        GQ: "Guinea Khatulistiwa",
+        ER: "Eritrea",
+        EE: "Estonia",
+        ET: "Ethiopia",
+
+        FJ: "Fiji",
+        FI: "Finlandia",
+        FR: "Prancis",
+
+        GA: "Gabon",
+        GM: "Gambia",
+        GE: "Georgia",
+        DE: "Jerman",
+        GH: "Ghana",
+        GI: "Gibraltar",
+        GR: "Yunani",
+        GL: "Greenland",
+        GD: "Grenada",
+        GU: "Guam",
+        GT: "Guatemala",
+        GN: "Guinea",
+        GW: "Guinea-Bissau",
+        GY: "Guyana",
+
+        HT: "Haiti",
+        HN: "Honduras",
+        HK: "Hong Kong",
+        HU: "Hungaria",
+
+        IS: "Islandia",
+        IN: "India",
+        ID: "Indonesia",
+        IR: "Iran",
+        IQ: "Irak",
+        IE: "Irlandia",
+        IL: "Israel",
+        IT: "Italia",
+
+        JM: "Jamaika",
+        JP: "Jepang",
+        JO: "Yordania",
+
+        KZ: "Kazakhstan",
+        KE: "Kenya",
+        KI: "Kiribati",
+        KP: "Korea Utara",
+        KR: "Korea Selatan",
+        KW: "Kuwait",
+        KG: "Kyrgyzstan",
+
+        LA: "Laos",
+        LV: "Latvia",
+        LB: "Lebanon",
+        LS: "Lesotho",
+        LR: "Liberia",
+        LY: "Libya",
+        LI: "Liechtenstein",
+        LT: "Lithuania",
+        LU: "Luxembourg",
+
+        MO: "Macau",
+        MK: "Makedonia Utara",
+        MG: "Madagaskar",
+        MW: "Malawi",
+        MY: "Malaysia",
+        MV: "Maladewa",
+        ML: "Mali",
+        MT: "Malta",
+        MH: "Marshall Islands",
+        MR: "Mauritania",
+        MU: "Mauritius",
+        MX: "Meksiko",
+        FM: "Micronesia",
+        MD: "Moldova",
+        MC: "Monako",
+        MN: "Mongolia",
+        ME: "Montenegro",
+        MA: "Maroko",
+        MZ: "Mozambik",
+        MM: "Myanmar",
+
+        NA: "Namibia",
+        NR: "Nauru",
+        NP: "Nepal",
+        NL: "Belanda",
+        NZ: "Selandia Baru",
+        NI: "Nikaragua",
+        NE: "Niger",
+        NG: "Nigeria",
+        NO: "Norwegia",
+
+        OM: "Oman",
+
+        PK: "Pakistan",
+        PW: "Palau",
+        PA: "Panama",
+        PG: "Papua Nugini",
+        PY: "Paraguay",
+        PE: "Peru",
+        PH: "Filipina",
+        PL: "Polandia",
+        PT: "Portugal",
+
+        QA: "Qatar",
+
+        RO: "Rumania",
+        RU: "Rusia",
+        RW: "Rwanda",
+
+        KN: "Saint Kitts dan Nevis",
+        LC: "Saint Lucia",
+        VC: "Saint Vincent dan Grenadines",
+        WS: "Samoa",
+        SM: "San Marino",
+        ST: "Sao Tome dan Principe",
+        SA: "Arab Saudi",
+        SN: "Senegal",
+        RS: "Serbia",
+        SC: "Seychelles",
+        SL: "Sierra Leone",
+        SG: "Singapura",
+        SK: "Slovakia",
+        SI: "Slovenia",
+        SB: "Kepulauan Solomon",
+        SO: "Somalia",
+        ZA: "Afrika Selatan",
+        ES: "Spanyol",
+        LK: "Sri Lanka",
+        SD: "Sudan",
+        SR: "Suriname",
+        SZ: "Eswatini",
+        SE: "Swedia",
+        CH: "Swiss",
+        SY: "Suriah",
+
+        TW: "Taiwan",
+        TJ: "Tajikistan",
+        TZ: "Tanzania",
+        TH: "Thailand",
+        TL: "Timor Leste",
+        TG: "Togo",
+        TO: "Tonga",
+        TT: "Trinidad dan Tobago",
+        TN: "Tunisia",
+        TR: "Turki",
+        TM: "Turkmenistan",
+
+        UG: "Uganda",
+        UA: "Ukraina",
+        AE: "Uni Emirat Arab",
+        GB: "Inggris",
+        US: "Amerika Serikat",
+        UY: "Uruguay",
+        UZ: "Uzbekistan",
+
+        VU: "Vanuatu",
+        VA: "Vatikan",
+        VE: "Venezuela",
+        VN: "Vietnam",
+
+        YE: "Yaman",
+
+        ZM: "Zambia",
+        ZW: "Zimbabwe"
+
+    };
+
+    return negara[kode] || kode;
+
+               }
+
+
 
 
         $(document).ready(function(){
 
-            // Event klik tombol
             $("#btnCari").click(function(){
-
                 cariNegara();
-
             });
 
-            // Event tekan enter
             $("#nama").keypress(function(e){
 
                 if(e.which == 13){
-
                     cariNegara();
-
                 }
 
             });
@@ -354,10 +462,8 @@
         // Fungsi utama
         function cariNegara(){
 
-            // Variabel
             let nama = $("#nama").val().trim();
 
-            // Kondisional
             if(nama == ""){
 
                 alert("Nama tidak boleh kosong!");
@@ -365,25 +471,18 @@
 
             }
 
-            // Tampilkan loading
             $("#loading").fadeIn();
-
-            // Hapus hasil lama
             $("#hasil").html("");
 
-            // AJAX API
             $.ajax({
 
                 url:"https://api.nationalize.io/?name=" + nama,
-
                 method:"GET",
 
                 success:function(response){
 
-                    // Sembunyikan loading
                     $("#loading").fadeOut();
 
-                    // Jika data ditemukan
                     if(response.country.length > 0){
 
                         let hasilHTML = `
@@ -399,7 +498,6 @@
 
                         `;
 
-                        // Looping data negara
                         response.country.forEach(function(item){
 
                             let persen = (item.probability * 100).toFixed(2);
@@ -433,11 +531,8 @@
 
                         });
 
-                        hasilHTML += `
-                            </div>
-                        `;
+                        hasilHTML += `</div>`;
 
-                        // Tampilkan hasil
                         $("#hasil")
                         .hide()
                         .html(hasilHTML)
@@ -457,7 +552,6 @@
 
                 },
 
-                // Jika error
                 error:function(){
 
                     $("#loading").fadeOut();
